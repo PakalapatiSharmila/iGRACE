@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iGRACE Beauty Salon – Experience Royal Treatment</title>
+  <meta name="description" content="iGRACE Beauty Salon – Experience Royal Treatment with iGRACE Professionals. Visakhapatnam's premier luxury salon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+<a href="https://wa.me/918977081234?text=Hello%20iGRACE%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." 
+   class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ===== AUTH OVERLAY ===== -->
+<div id="authOverlay" class="auth-overlay">
+  <div class="auth-modal">
+    <button class="auth-close" id="authClose">&times;</button>
+    <div class="auth-logo">
+      <span class="logo-i">i</span>GRACE
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="auth-form active">
+      <h2>Welcome Back</h2>
+      <p class="auth-sub">Sign in to your royal account</p>
+      <div class="form-group">
+        <input type="email" id="loginEmail" placeholder="Email Address" required>
+        <label>Email Address</label>
+      </div>
+      <div class="form-group password-group">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <label>Password</label>
+        <button type="button" class="toggle-pw" onclick="togglePassword('loginPassword', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="form-row">
+        <label class="checkbox-label"><input type="checkbox"> Remember me</label>
+        <a href="#" onclick="showAuth('forgotForm')" class="link-gold">Forgot Password?</a>
+      </div>
+      <button class="btn-auth" onclick="handleLogin()">Sign In</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showAuth('signupForm')" class="link-gold">Create Account</a></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="auth-form">
+      <h2>Join iGRACE</h2>
+      <p class="auth-sub">Create your luxury account</p>
+      <div class="form-group">
+        <input type="text" id="signupName" placeholder="Full Name" required>
+        <label>Full Name</label>
+      </div>
+      <div class="form-group">
+        <input type="email" id="signupEmail" placeholder="Email Address" required>
+        <label>Email Address</label>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+        <label>Phone Number</label>
+      </div>
+      <div class="form-group password-group">
+        <input type="password" id="signupPassword" placeholder="Password" required>
+        <label>Password</label>
+        <button type="button" class="toggle-pw" onclick="togglePassword('signupPassword', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="btn-auth" onclick="handleSignup()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showAuth('loginForm')" class="link-gold">Sign In</a></p>
+    </div>
+
+    <!-- OTP Form -->
+    <div id="otpForm" class="auth-form">
+      <h2>Verify OTP</h2>
+      <p class="auth-sub">Enter the 6-digit code sent to your phone</p>
+      <div class="otp-inputs">
+        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 1)">
+        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 2)">
+        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 3)">
+        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 4)">
+        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 5)">
+        <input type="text" maxlength="1" class="otp-box" oninput="moveOtp(this, 6)">
+      </div>
+      <button class="btn-auth" onclick="verifyOtp()">Verify &amp; Continue</button>
+      <p class="auth-switch">Didn't receive? <a href="#" class="link-gold">Resend OTP</a></p>
+    </div>
+
+    <!-- Forgot Password -->
+    <div id="forgotForm" class="auth-form">
+      <h2>Reset Password</h2>
+      <p class="auth-sub">Enter your email to receive reset instructions</p>
+      <div class="form-group">
+        <input type="email" id="forgotEmail" placeholder="Email Address" required>
+        <label>Email Address</label>
+      </div>
+      <button class="btn-auth" onclick="handleForgot()">Send Reset Link</button>
+      <p class="auth-switch"><a href="#" onclick="showAuth('loginForm')" class="link-gold">← Back to Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <span class="logo-i">i</span>GRACE
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#booking" class="nav-link">Book Now</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#products" class="nav-link">Products</a></li>
+      <li><a href="#membership" class="nav-link">Membership</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-nav-login" id="loginBtn" onclick="openAuth('loginForm')">Login</button>
+      <div class="user-menu" id="userMenu" style="display:none;">
+        <button class="user-avatar" onclick="toggleUserDropdown()">
+          <span id="userInitial">U</span>
+        </button>
+        <div class="user-dropdown" id="userDropdown">
+          <a href="#" onclick="showSection('dashboard')">My Dashboard</a>
+          <a href="#booking">My Bookings</a>
+          <a href="#" onclick="showSection('crm')">CRM (Admin)</a>
+          <a href="#" onclick="logout()">Logout</a>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MAIN SITE ===== -->
+<div id="mainSite">
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <!-- Replace this image with your salon hero image -->
+      <div class="hero-img-placeholder"></div>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Visakhapatnam's Premier Luxury Salon</p>
+      <h1 class="hero-title">
+        <span class="title-line">Experience</span>
+        <span class="title-line italic">Royal Treatment</span>
+        <span class="title-line">with iGRACE</span>
+      </h1>
+      <p class="hero-tagline">Experience Royal Treatment with iGRACE Professionals</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Years Excellence</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.8★</span><span class="stat-label">Google Rating</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4900+</span><span class="stat-label">Happy Clients</span></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">Book Appointment</a>
+        <a href="https://wa.me/918977081234" class="btn-whatsapp" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Now
+        </a>
+        <a href="#services" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE STRIP ===== -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Hair Color ✦</span><span>Keratin Treatment ✦</span><span>Bridal Makeup ✦</span>
+      <span>Spa & Wellness ✦</span><span>Nail Art ✦</span><span>Skin Facial ✦</span>
+      <span>Hair Extensions ✦</span><span>Grooming ✦</span><span>10+ Years Excellence ✦</span>
+      <span>Hair Color ✦</span><span>Keratin Treatment ✦</span><span>Bridal Makeup ✦</span>
+      <span>Spa & Wellness ✦</span><span>Nail Art ✦</span><span>Skin Facial ✦</span>
+      <span>Hair Extensions ✦</span><span>Grooming ✦</span><span>10+ Years Excellence ✦</span>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">What We Offer</span>
+        <h2 class="section-title">Our <em>Premium</em> Services</h2>
+        <p class="section-sub">Indulge in world-class beauty treatments crafted for you</p>
+      </div>
+
+      <div class="service-categories">
+        <button class="cat-btn active" onclick="filterServices('all', this)">All</button>
+        <button class="cat-btn" onclick="filterServices('hair', this)">Hair</button>
+        <button class="cat-btn" onclick="filterServices('skin', this)">Skin & Facial</button>
+        <button class="cat-btn" onclick="filterServices('makeup', this)">Makeup</button>
+        <button class="cat-btn" onclick="filterServices('nail', this)">Nails</button>
+        <button class="cat-btn" onclick="filterServices('spa', this)">Spa</button>
+        <button class="cat-btn" onclick="filterServices('groom', this)">Grooming</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+
+        <!-- HAIR SERVICES -->
+        <div class="service-card" data-cat="hair">
+          <div class="service-img">
+            <!-- Replace this image with a hair color service image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#1a1a1a,#333);">
+              <span class="service-icon">✂</span>
+            </div>
+            <div class="service-badge">Popular</div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Hair Services</span>
+            <h3>Hair Color & Highlights</h3>
+            <p>Transform your look with premium Loreal & Wella hair colors by our expert colorists.</p>
+            <div class="service-footer">
+              <span class="price">From ₹999</span>
+              <button class="btn-book-service" onclick="openBookingFor('Hair Color & Highlights')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-cat="hair">
+          <div class="service-img">
+            <!-- Replace this image with a keratin treatment image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#2a1a00,#4a3000);">
+              <span class="service-icon">💆</span>
+            </div>
+            <div class="service-badge gold">Best Seller</div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Hair Services</span>
+            <h3>Keratin Treatment</h3>
+            <p>Get silky, frizz-free hair with our professional keratin smoothing treatments by Shiva.</p>
+            <div class="service-footer">
+              <span class="price">From ₹2,499</span>
+              <button class="btn-book-service" onclick="openBookingFor('Keratin Treatment')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-cat="hair">
+          <div class="service-img">
+            <!-- Replace this image with a hair cut styling image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#0a1a0a,#1a3a1a);">
+              <span class="service-icon">👁</span>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Hair Services</span>
+            <h3>Haircut & Styling</h3>
+            <p>Expert cuts and styling that bring out your natural beauty with precision and artistry.</p>
+            <div class="service-footer">
+              <span class="price">From ₹299</span>
+              <button class="btn-book-service" onclick="openBookingFor('Haircut & Styling')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SKIN SERVICES -->
+        <div class="service-card" data-cat="skin">
+          <div class="service-img">
+            <!-- Replace this image with a facial treatment image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#1a0a1a,#3a1a3a);">
+              <span class="service-icon">🌸</span>
+            </div>
+            <div class="service-badge">Trending</div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Skin & Facial</span>
+            <h3>Luxury Facial</h3>
+            <p>Rejuvenate your skin with our advanced facial treatments using premium skincare products.</p>
+            <div class="service-footer">
+              <span class="price">From ₹799</span>
+              <button class="btn-book-service" onclick="openBookingFor('Luxury Facial')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-cat="skin">
+          <div class="service-img">
+            <!-- Replace this image with a cleanup treatment image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#1a1500,#3a3000);">
+              <span class="service-icon">✨</span>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Skin & Facial</span>
+            <h3>Cleanup & Bleach</h3>
+            <p>Deep cleanse and brighten your skin with our expert cleanup and bleaching services.</p>
+            <div class="service-footer">
+              <span class="price">From ₹399</span>
+              <button class="btn-book-service" onclick="openBookingFor('Cleanup & Bleach')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAKEUP SERVICES -->
+        <div class="service-card" data-cat="makeup">
+          <div class="service-img">
+            <!-- Replace this image with a bridal makeup image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#1a0000,#3a1010);">
+              <span class="service-icon">💍</span>
+            </div>
+            <div class="service-badge gold">Premium</div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Makeup Services</span>
+            <h3>Bridal Makeup</h3>
+            <p>Look absolutely stunning on your big day with our expert bridal makeup packages.</p>
+            <div class="service-footer">
+              <span class="price">From ₹5,999</span>
+              <button class="btn-book-service" onclick="openBookingFor('Bridal Makeup')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-cat="makeup">
+          <div class="service-img">
+            <!-- Replace this image with a party makeup image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#10101a,#20203a);">
+              <span class="service-icon">🎭</span>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Makeup Services</span>
+            <h3>Party & Event Makeup</h3>
+            <p>Glamorous looks for every occasion – parties, events, photo shoots and more.</p>
+            <div class="service-footer">
+              <span class="price">From ₹1,499</span>
+              <button class="btn-book-service" onclick="openBookingFor('Party & Event Makeup')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NAIL SERVICES -->
+        <div class="service-card" data-cat="nail">
+          <div class="service-img">
+            <!-- Replace this image with a nail art image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#1a1010,#3a2020);">
+              <span class="service-icon">💅</span>
+            </div>
+            <div class="service-badge">Trending</div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Nail Services</span>
+            <h3>Nail Art & Extensions</h3>
+            <p>Express your style with stunning nail art designs and premium gel extensions.</p>
+            <div class="service-footer">
+              <span class="price">From ₹599</span>
+              <button class="btn-book-service" onclick="openBookingFor('Nail Art & Extensions')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-cat="nail">
+          <div class="service-img">
+            <!-- Replace this image with a manicure pedicure image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#0a1a10,#1a3020);">
+              <span class="service-icon">🌿</span>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Nail Services</span>
+            <h3>Manicure & Pedicure</h3>
+            <p>Pamper your hands and feet with our luxurious manicure and pedicure treatments.</p>
+            <div class="service-footer">
+              <span class="price">From ₹499</span>
+              <button class="btn-book-service" onclick="openBookingFor('Manicure & Pedicure')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPA SERVICES -->
+        <div class="service-card" data-cat="spa">
+          <div class="service-img">
+            <!-- Replace this image with a body massage image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#0a0a1a,#1a1a3a);">
+              <span class="service-icon">🧘</span>
+            </div>
+            <div class="service-badge gold">Luxury</div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Spa & Wellness</span>
+            <h3>Body Massage & Spa</h3>
+            <p>Unwind with our therapeutic body massage treatments designed for deep relaxation.</p>
+            <div class="service-footer">
+              <span class="price">From ₹1,999</span>
+              <button class="btn-book-service" onclick="openBookingFor('Body Massage & Spa')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-cat="spa">
+          <div class="service-img">
+            <!-- Replace this image with a head spa image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#1a0a0a,#3a1515);">
+              <span class="service-icon">🌊</span>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Spa & Wellness</span>
+            <h3>Head Spa Treatment</h3>
+            <p>Revitalize your scalp and hair with our specialized Japanese head spa experience.</p>
+            <div class="service-footer">
+              <span class="price">From ₹1,299</span>
+              <button class="btn-book-service" onclick="openBookingFor('Head Spa Treatment')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROOMING SERVICES -->
+        <div class="service-card" data-cat="groom">
+          <div class="service-img">
+            <!-- Replace this image with a men grooming image -->
+            <div class="img-placeholder" style="background: linear-gradient(135deg,#101010,#2a2a2a);">
+              <span class="service-icon">🪒</span>
+            </div>
+          </div>
+          <div class="service-body">
+            <span class="service-cat-tag">Grooming</span>
+            <h3>Men's Grooming Package</h3>
+            <p>Complete grooming experience – haircut, beard styling, facial & more for the modern man.</p>
+            <div class="service-footer">
+              <span class="price">From ₹699</span>
+              <button class="btn-book-service" onclick="openBookingFor('Men\'s Grooming Package')">Book Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO BANNER ===== -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <span class="promo-tag">Limited Offer</span>
+      <h2>First Visit? Get <span class="gold-text">20% OFF</span> on any service!</h2>
+      <p>Use code: <strong>IGRACE20</strong> when booking your first appointment</p>
+      <a href="#booking" class="btn-primary">Claim Offer</a>
+    </div>
+  </section>
+
+  <!-- ===== STYLISTS SECTION ===== -->
+  <section class="section" id="stylists">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">The Artists</span>
+        <h2 class="section-title">Meet Our <em>Expert</em> Stylists</h2>
+      </div>
+      <div class="stylists-grid">
+        <div class="stylist-card">
+          <div class="stylist-img">
+            <!-- Replace this image with Shiva's photo -->
+            <div class="img-placeholder dark">
+              <span style="font-size:3rem;">👨‍🦱</span>
+            </div>
+          </div>
+          <h3>Shiva</h3>
+          <span class="stylist-role">Keratin Expert</span>
+          <p>10+ years of experience in advanced hair treatments and keratin smoothing.</p>
+          <div class="stylist-skills">
+            <span>Keratin</span><span>Hair Color</span><span>Hair Spa</span>
+          </div>
+          <button class="btn-book-stylist" onclick="openBookingFor('', 'Shiva')">Book with Shiva</button>
+        </div>
+        <div class="stylist-card featured">
+          <div class="stylist-badge">⭐ Top Stylist</div>
+          <div class="stylist-img">
+            <!-- Replace this image with Raju's photo -->
+            <div class="img-placeholder dark">
+              <span style="font-size:3rem;">👨‍🎤</span>
+            </div>
+          </div>
+          <h3>Raju</h3>
+          <span class="stylist-role">Hair Stylist</span>
+          <p>Master of modern cuts, colors and creative styling for all hair types.</p>
+          <div class="stylist-skills">
+            <span>Cuts</span><span>Styling</span><span>Coloring</span>
+          </div>
+          <button class="btn-book-stylist" onclick="openBookingFor('', 'Raju')">Book with Raju</button>
+        </div>
+        <div class="stylist-card">
+          <div class="stylist-img">
+            <!-- Replace this image with Venkat's photo -->
+            <div class="img-placeholder dark">
+              <span style="font-size:3rem;">👨</span>
+            </div>
+          </div>
+          <h3>Venkat</h3>
+          <span class="stylist-role">Beauty Specialist</span>
+          <p>Specializes in skin treatments, facials and complete beauty transformations.</p>
+          <div class="stylist-skills">
+            <span>Facials</span><span>Makeup</span><span>Spa</span>
+          </div>
+          <button class="btn-book-stylist" onclick="openBookingFor('', 'Venkat')">Book with Venkat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING SECTION ===== -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Reserve Your Seat</span>
+        <h2 class="section-title">Book an <em>Appointment</em></h2>
+        <p class="section-sub">Mon – Sun &nbsp;|&nbsp; 10:00 AM – 9:00 PM</p>
+      </div>
+      <div class="booking-wrapper">
+        <div class="booking-form-box">
+          <form id="bookingForm" onsubmit="submitBooking(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <select id="bService" required>
+                  <option value="">Select Service</option>
+                  <option>Hair Color & Highlights</option>
+                  <option>Keratin Treatment</option>
+                  <option>Haircut & Styling</option>
+                  <option>Luxury Facial</option>
+                  <option>Cleanup & Bleach</option>
+                  <option>Bridal Makeup</option>
+                  <option>Party & Event Makeup</option>
+                  <option>Nail Art & Extensions</option>
+                  <option>Manicure & Pedicure</option>
+                  <option>Body Massage & Spa</option>
+                  <option>Head Spa Treatment</option>
+                  <option>Men's Grooming Package</option>
+                </select>
+                <label>Service *</label>
+              </div>
+              <div class="form-group">
+                <select id="bStylist" required>
+                  <option value="">Select Stylist</option>
+                  <option>Shiva (Keratin Expert)</option>
+                  <option>Raju (Hair Stylist)</option>
+                  <option>Venkat</option>
+                  <option>Any Available</option>
+                </select>
+                <label>Stylist *</label>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <input type="text" id="bName" placeholder="Your Name" required>
+                <label>Full Name *</label>
+              </div>
+              <div class="form-group">
+                <input type="tel" id="bPhone" placeholder="Phone Number" required>
+                <label>Phone *</label>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <input type="date" id="bDate" required>
+                <label>Date *</label>
+              </div>
+              <div class="form-group">
+                <select id="bTime" required>
+                  <option value="">Select Time</option>
+                  <option>10:00 AM</option>
+                  <option>10:30 AM</option>
+                  <option>11:00 AM</option>
+                  <option>11:30 AM</option>
+                  <option>12:00 PM</option>
+                  <option>12:30 PM</option>
+                  <option>1:00 PM</option>
+                  <option>2:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>4:00 PM</option>
+                  <option>5:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>7:00 PM</option>
+                  <option>8:00 PM</option>
+                  <option>8:30 PM</option>
+                </select>
+                <label>Time Slot *</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea id="bNotes" placeholder="Any special requests or notes..." rows="3"></textarea>
+              <label>Notes (Optional)</label>
+            </div>
+            <div class="booking-actions">
+              <button type="submit" class="btn-primary full-w">Confirm Appointment</button>
+              <a href="https://wa.me/918977081234?text=Hello%20iGRACE!%20I%20want%20to%20book%20an%20appointment." 
+                 class="btn-whatsapp full-w" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book via WhatsApp
+              </a>
+            </div>
+          </form>
+        </div>
+        <div class="booking-info">
+          <div class="info-card">
+            <h3>Business Hours</h3>
+            <div class="hours-list">
+              <div><span>Monday – Sunday</span><span class="gold-text">Open</span></div>
+              <div><span>Opening Time</span><span>10:00 AM</span></div>
+              <div><span>Closing Time</span><span>9:00 PM</span></div>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>Contact Us</h3>
+            <p>📞 <a href="tel:+918977081234">+91 89770 81234</a></p>
+            <p>📍 1st Floor, Opp Masid, VIP Road to Rama Talkies Corner, Visakhapatnam – 530003</p>
+          </div>
+          <div class="info-card promo-card">
+            <span class="promo-tag small">First Visit</span>
+            <h4>20% Off</h4>
+            <p>Use code <strong>IGRACE20</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Our Work</span>
+        <h2 class="section-title">Gallery of <em>Transformations</em></h2>
+      </div>
+      <div class="gallery-filter">
+        <button class="gal-btn active" onclick="filterGallery('all', this)">All</button>
+        <button class="gal-btn" onclick="filterGallery('hair', this)">Hair</button>
+        <button class="gal-btn" onclick="filterGallery('makeup', this)">Makeup</button>
+        <button class="gal-btn" onclick="filterGallery('spa', this)">Spa</button>
+        <button class="gal-btn" onclick="filterGallery('nails', this)">Nails</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Replace each image placeholder with actual salon photos -->
+        <div class="gal-item" data-cat="hair" onclick="openLightbox(0)">
+          <!-- Replace this image with a before/after hair color image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#1a1a1a,#3a2a00);">
+            <span>Hair Color</span>
+          </div>
+        </div>
+        <div class="gal-item large" data-cat="makeup" onclick="openLightbox(1)">
+          <!-- Replace this image with a bridal makeup image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#1a0000,#3a1000);">
+            <span>Bridal Makeup</span>
+          </div>
+        </div>
+        <div class="gal-item" data-cat="hair" onclick="openLightbox(2)">
+          <!-- Replace this image with a keratin treatment result image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#001a0a,#003a15);">
+            <span>Keratin</span>
+          </div>
+        </div>
+        <div class="gal-item" data-cat="nails" onclick="openLightbox(3)">
+          <!-- Replace this image with a nail art image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#1a001a,#3a003a);">
+            <span>Nail Art</span>
+          </div>
+        </div>
+        <div class="gal-item tall" data-cat="spa" onclick="openLightbox(4)">
+          <!-- Replace this image with a spa session image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#00101a,#00203a);">
+            <span>Spa Session</span>
+          </div>
+        </div>
+        <div class="gal-item" data-cat="makeup" onclick="openLightbox(5)">
+          <!-- Replace this image with a party makeup image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#1a1000,#3a2500);">
+            <span>Party Glam</span>
+          </div>
+        </div>
+        <div class="gal-item video-item" data-cat="hair" onclick="openVideoModal()">
+          <!-- Replace this with an actual video thumbnail or embed -->
+          <div class="gal-img video-thumb" style="background:linear-gradient(135deg,#0a0a0a,#2a2a2a);">
+            <div class="play-btn">▶</div>
+            <span>Salon Tour</span>
+          </div>
+        </div>
+        <div class="gal-item" data-cat="hair" onclick="openLightbox(7)">
+          <!-- Replace this image with a hair extension image -->
+          <div class="gal-img" style="background:linear-gradient(135deg,#1a1500,#3a2800);">
+            <span>Extensions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close">&times;</button>
+    <div class="lightbox-content">
+      <div class="lightbox-img" id="lightboxImg"></div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-modal-inner">
+      <button class="modal-close" onclick="closeVideoModal()">&times;</button>
+      <!-- Replace this iframe src with your actual salon video URL -->
+      <div class="video-placeholder">
+        <p>🎬 Replace this with your salon video embed</p>
+        <code>&lt;iframe src="YOUR_VIDEO_URL" ...&gt;&lt;/iframe&gt;</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Client Love</span>
+        <h2 class="section-title"><em>4.8★</em> on Google</h2>
+        <p class="section-sub">4,900+ happy clients trust iGRACE</p>
+      </div>
+      <div class="testimonials-slider" id="testimonialsSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Absolutely loved my experience at iGRACE! Shiva is a genius with keratin treatments. My hair has never felt this silky and smooth."</p>
+            <div class="client-info">
+              <div class="client-avatar">P</div>
+              <div><strong>Priya Reddy</strong><span>Keratin Treatment</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Best bridal makeup in Visakhapatnam! The team made me feel like a queen on my wedding day. Highly recommend iGRACE!"</p>
+            <div class="client-info">
+              <div class="client-avatar">S</div>
+              <div><strong>Sravani Lakshmi</strong><span>Bridal Makeup</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Raju is phenomenal! Got a complete makeover and everyone complimented my hair. The salon atmosphere is so luxurious."</p>
+            <div class="client-info">
+              <div class="client-avatar">A</div>
+              <div><strong>Anitha Sharma</strong><span>Hair Color</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"The spa treatments here are world-class. I feel so relaxed and rejuvenated. iGRACE is my go-to salon in Vizag!"</p>
+            <div class="client-info">
+              <div class="client-avatar">M</div>
+              <div><strong>Meghana Rao</strong><span>Spa & Wellness</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button onclick="slideTestimonial(-1)">←</button>
+        <button onclick="slideTestimonial(1)">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Beauty Store</span>
+        <h2 class="section-title">Premium <em>Products</em></h2>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <!-- Replace this image with a product image -->
+          <div class="product-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#1a1500,#3a3000);">
+              <span style="font-size:2.5rem;">🧴</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <h4>Loreal Keratin Serum</h4>
+            <p>Professional grade smoothing serum</p>
+            <div class="product-footer">
+              <span class="product-price">₹1,299</span>
+              <button class="btn-cart" onclick="addToCart('Loreal Keratin Serum', 1299)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <!-- Replace this image with a product image -->
+          <div class="product-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#1a001a,#3a003a);">
+              <span style="font-size:2.5rem;">💜</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <h4>Wella Color Protect Shampoo</h4>
+            <p>Color-safe professional shampoo</p>
+            <div class="product-footer">
+              <span class="product-price">₹799</span>
+              <button class="btn-cart" onclick="addToCart('Wella Shampoo', 799)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <!-- Replace this image with a product image -->
+          <div class="product-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#001a10,#003a20);">
+              <span style="font-size:2.5rem;">🌿</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <h4>Natural Hair Mask</h4>
+            <p>Deep conditioning treatment mask</p>
+            <div class="product-footer">
+              <span class="product-price">₹599</span>
+              <button class="btn-cart" onclick="addToCart('Natural Hair Mask', 599)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <!-- Replace this image with a product image -->
+          <div class="product-img">
+            <div class="img-placeholder" style="background:linear-gradient(135deg,#1a0a00,#3a1500);">
+              <span style="font-size:2.5rem;">✨</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <h4>Luxury Face Serum</h4>
+            <p>Anti-aging brightening face serum</p>
+            <div class="product-footer">
+              <span class="product-price">₹1,499</span>
+              <button class="btn-cart" onclick="addToCart('Luxury Face Serum', 1499)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-bar" id="cartBar">
+        <span id="cartCount">0 items</span>
+        <span id="cartTotal">₹0</span>
+        <button class="btn-checkout" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEMBERSHIP SECTION ===== -->
+  <section class="section membership-section" id="membership">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Exclusive Plans</span>
+        <h2 class="section-title">Membership & <em>Loyalty</em></h2>
+        <p class="section-sub">Join our loyalty program and enjoy royal privileges</p>
+      </div>
+      <div class="membership-grid">
+        <div class="membership-card silver">
+          <div class="membership-icon">🥈</div>
+          <h3>Silver</h3>
+          <div class="membership-price">₹999<span>/year</span></div>
+          <ul class="membership-perks">
+            <li>✦ 10% discount on all services</li>
+            <li>✦ 50 welcome loyalty points</li>
+            <li>✦ Birthday special offer</li>
+            <li>✦ Priority booking</li>
+            <li>✦ Monthly newsletter</li>
+          </ul>
+          <button class="btn-membership" onclick="joinMembership('Silver')">Join Silver</button>
+        </div>
+        <div class="membership-card gold featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="membership-icon">🥇</div>
+          <h3>Gold</h3>
+          <div class="membership-price">₹2,499<span>/year</span></div>
+          <ul class="membership-perks">
+            <li>✦ 20% discount on all services</li>
+            <li>✦ 150 welcome loyalty points</li>
+            <li>✦ Free monthly facial</li>
+            <li>✦ Priority booking + reminders</li>
+            <li>✦ Referral rewards (100pts/referral)</li>
+            <li>✦ Birthday & anniversary offers</li>
+          </ul>
+          <button class="btn-membership gold" onclick="joinMembership('Gold')">Join Gold</button>
+        </div>
+        <div class="membership-card platinum">
+          <div class="membership-icon">💎</div>
+          <h3>Platinum</h3>
+          <div class="membership-price">₹4,999<span>/year</span></div>
+          <ul class="membership-perks">
+            <li>✦ 30% discount on all services</li>
+            <li>✦ 300 welcome loyalty points</li>
+            <li>✦ Free bi-monthly spa session</li>
+            <li>✦ Personal stylist consultation</li>
+            <li>✦ Referral rewards (200pts/referral)</li>
+            <li>✦ Complimentary gift package</li>
+            <li>✦ VIP lounge access</li>
+          </ul>
+          <button class="btn-membership platinum" onclick="joinMembership('Platinum')">Join Platinum</button>
+        </div>
+      </div>
+
+      <div class="loyalty-info">
+        <h3>How Loyalty Points Work</h3>
+        <div class="loyalty-steps">
+          <div class="step"><div class="step-icon">📅</div><p>Book a service</p></div>
+          <div class="step-arrow">→</div>
+          <div class="step"><div class="step-icon">⭐</div><p>Earn points</p></div>
+          <div class="step-arrow">→</div>
+          <div class="step"><div class="step-icon">🎁</div><p>Redeem rewards</p></div>
+          <div class="step-arrow">→</div>
+          <div class="step"><div class="step-icon">👑</div><p>Enjoy savings</p></div>
+        </div>
+        <p class="loyalty-note">Every ₹100 spent = 10 Loyalty Points &nbsp;|&nbsp; 100 Points = ₹50 discount</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2 class="section-title">Find <em>Us</em></h2>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>1st Floor, Opp Masid, VIP Road to Rama Talkies Corner,<br>Visakhapatnam, Andhra Pradesh – 530003</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:+918977081234">+91 89770 81234</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Business Hours</h4>
+              <p>Monday – Sunday: 10:00 AM – 9:00 PM</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://wa.me/918977081234" target="_blank" aria-label="WhatsApp" class="social-link whatsapp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-box">
+          <form onsubmit="submitContact(event)">
+            <div class="form-group">
+              <input type="text" placeholder="Your Name" required>
+              <label>Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Email Address" required>
+              <label>Email Address</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" placeholder="Phone Number">
+              <label>Phone</label>
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Your Message..." rows="4" required></textarea>
+              <label>Message</label>
+            </div>
+            <button type="submit" class="btn-primary full-w">Send Message</button>
+          </form>
+        </div>
+        <div class="map-box">
+          <!-- Replace this iframe with actual Google Maps embed for your salon location -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3800.4!2d83.2984!3d17.6868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQxJzEyLjUiTiA4M8KwMTcnNTQuMiJF!5e0!3m2!1sen!2sin!4v1234567890"
+            width="100%" height="280" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-i">i</span>GRACE</div>
+          <p>Experience Royal Treatment with iGRACE Professionals. Visakhapatnam's premier luxury beauty destination.</p>
+          <p class="footer-rating">⭐ 4.8/5 &nbsp;|&nbsp; 4,900+ Reviews</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#booking">Book Appointment</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#membership">Membership</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-services">
+          <h4>Our Services</h4>
+          <a href="#services">Hair Services</a>
+          <a href="#services">Skin & Facial</a>
+          <a href="#services">Makeup</a>
+          <a href="#services">Nail Services</a>
+          <a href="#services">Spa & Wellness</a>
+          <a href="#services">Grooming</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>📞 <a href="tel:+918977081234">+91 89770 81234</a></p>
+          <p>📍 1st Floor, Opp Masid, VIP Road, Visakhapatnam – 530003</p>
+          <p>🕐 Mon–Sun: 10AM–9PM</p>
+          <a href="https://wa.me/918977081234" class="btn-footer-wa" target="_blank">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 iGRACE Beauty Salon. All Rights Reserved.</p>
+      <p>Made with ♥ in Visakhapatnam</p>
+    </div>
+  </footer>
+
+</div><!-- /#mainSite -->
+
+<!-- ===== USER DASHBOARD ===== -->
+<div id="dashboardSection" class="dashboard-section" style="display:none;">
+  <div class="dashboard-header">
+    <button class="back-btn" onclick="showSection('main')">← Back to Site</button>
+    <h2>My Dashboard</h2>
+    <button class="btn-nav-login" onclick="logout()">Logout</button>
+  </div>
+  <div class="dashboard-content">
+    <div class="dashboard-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar" id="dashAvatar">U</div>
+        <div class="dash-name" id="dashName">User</div>
+        <div class="loyalty-badge" id="dashLoyalty">⭐ Silver Member</div>
+      </div>
+      <nav class="dash-nav">
+        <a href="#" class="dash-link active" onclick="showTab('bookings', this)">📅 My Bookings</a>
+        <a href="#" class="dash-link" onclick="showTab('history', this)">📋 Order History</a>
+        <a href="#" class="dash-link" onclick="showTab('points', this)">⭐ Loyalty Points</a>
+        <a href="#" class="dash-link" onclick="showTab('wishlist', this)">❤️ Wishlist</a>
+        <a href="#" class="dash-link" onclick="showTab('profile', this)">👤 Profile Settings</a>
+      </nav>
+    </div>
+    <div class="dashboard-main">
+
+      <!-- Bookings Tab -->
+      <div class="dash-tab active" id="tab-bookings">
+        <h3>My Bookings</h3>
+        <div class="bookings-list" id="bookingsList">
+          <div class="empty-state">No bookings yet. <a href="#booking" onclick="showSection('main')">Book now →</a></div>
+        </div>
+        <a href="#booking" onclick="showSection('main')" class="btn-primary mt-20">+ New Booking</a>
+      </div>
+
+      <!-- History Tab -->
+      <div class="dash-tab" id="tab-history">
+        <h3>Order History</h3>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">No order history yet.</div>
+        </div>
+      </div>
+
+      <!-- Points Tab -->
+      <div class="dash-tab" id="tab-points">
+        <h3>Loyalty Points</h3>
+        <div class="points-card">
+          <div class="points-balance">
+            <span class="points-num" id="pointsBalance">0</span>
+            <span class="points-label">Loyalty Points</span>
+          </div>
+          <p>100 Points = ₹50 discount on your next visit</p>
+          <button class="btn-primary" onclick="redeemPoints()">Redeem Points</button>
+        </div>
+        <div class="points-history" id="pointsHistory">
+          <h4>Points History</h4>
+          <div class="empty-state">No points earned yet.</div>
+        </div>
+      </div>
+
+      <!-- Wishlist Tab -->
+      <div class="dash-tab" id="tab-wishlist">
+        <h3>Saved Services</h3>
+        <div class="wishlist-grid" id="wishlistGrid">
+          <div class="empty-state">No saved services yet.</div>
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div class="dash-tab" id="tab-profile">
+        <h3>Profile Settings</h3>
+        <form onsubmit="saveProfile(event)" class="profile-form">
+          <div class="form-group">
+            <input type="text" id="profileName" placeholder="Full Name">
+            <label>Full Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="profileEmail" placeholder="Email">
+            <label>Email</label>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="profilePhone" placeholder="Phone">
+            <label>Phone</label>
+          </div>
+          <div class="form-group">
+            <input type="date" id="profileDob">
+            <label>Date of Birth</label>
+          </div>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CRM DASHBOARD ===== -->
+<div id="crmSection" class="crm-section" style="display:none;">
+  <div class="crm-header">
+    <button class="back-btn" onclick="showSection('main')">← Back to Site</button>
+    <h2>CRM Dashboard – iGRACE Admin</h2>
+    <div class="crm-header-actions">
+      <span class="admin-badge">Admin Panel</span>
+    </div>
+  </div>
+  <div class="crm-layout">
+    <aside class="crm-sidebar">
+      <nav>
+        <a href="#" class="crm-link active" onclick="showCrmTab('overview', this)">📊 Overview</a>
+        <a href="#" class="crm-link" onclick="showCrmTab('customers', this)">👥 Customers</a>
+        <a href="#" class="crm-link" onclick="showCrmTab('appointments', this)">📅 Appointments</a>
+        <a href="#" class="crm-link" onclick="showCrmTab('offers', this)">🎁 Offers</a>
+        <a href="#" class="crm-link" onclick="showCrmTab('analytics', this)">📈 Analytics</a>
+      </nav>
+    </aside>
+    <main class="crm-main">
+
+      <!-- Overview -->
+      <div class="crm-tab active" id="crm-overview">
+        <h3>Overview</h3>
+        <div class="crm-stats-grid">
+          <div class="crm-stat-card">
+            <span class="cstat-icon">👥</span>
+            <span class="cstat-num" id="crmTotalCustomers">0</span>
+            <span class="cstat-label">Total Customers</span>
+          </div>
+          <div class="crm-stat-card gold">
+            <span class="cstat-icon">📅</span>
+            <span class="cstat-num" id="crmTotalBookings">0</span>
+            <span class="cstat-label">Total Bookings</span>
+          </div>
+          <div class="crm-stat-card">
+            <span class="cstat-icon">⭐</span>
+            <span class="cstat-num">4.8</span>
+            <span class="cstat-label">Google Rating</span>
+          </div>
+          <div class="crm-stat-card">
+            <span class="cstat-icon">💰</span>
+            <span class="cstat-num" id="crmRevenue">₹0</span>
+            <span class="cstat-label">Est. Revenue</span>
+          </div>
+        </div>
+
+        <div class="crm-upcoming">
+          <h4>Upcoming Appointments</h4>
+          <div class="crm-table-wrap">
+            <table class="crm-table" id="upcomingTable">
+              <thead><tr><th>Customer</th><th>Service</th><th>Stylist</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+              <tbody id="upcomingBody">
+                <tr><td colspan="6" style="text-align:center;opacity:.5;">No appointments yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customers -->
+      <div class="crm-tab" id="crm-customers">
+        <h3>Customer Management</h3>
+        <div class="crm-search-bar">
+          <input type="text" id="crmSearch" placeholder="Search customers..." oninput="searchCustomers()">
+        </div>
+        <div class="crm-table-wrap">
+          <table class="crm-table" id="customersTable">
+            <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Bookings</th><th>Points</th><th>Actions</th></tr></thead>
+            <tbody id="customersBody">
+              <tr><td colspan="7" style="text-align:center;opacity:.5;">No customers yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Appointments -->
+      <div class="crm-tab" id="crm-appointments">
+        <h3>All Appointments</h3>
+        <div class="crm-table-wrap">
+          <table class="crm-table" id="allAppointmentsTable">
+            <thead><tr><th>#</th><th>Customer</th><th>Service</th><th>Stylist</th><th>Date</th><th>Time</th><th>Notes</th><th>Status</th></tr></thead>
+            <tbody id="allAppointmentsBody">
+              <tr><td colspan="8" style="text-align:center;opacity:.5;">No appointments yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Offers -->
+      <div class="crm-tab" id="crm-offers">
+        <h3>Festive Offer Management</h3>
+        <div class="offers-grid">
+          <div class="offer-mgmt-card">
+            <h4>Active Offers</h4>
+            <div class="offer-item">
+              <span class="offer-name">IGRACE20 – First Visit 20% Off</span>
+              <span class="offer-status active">Active</span>
+            </div>
+            <div class="offer-item">
+              <span class="offer-name">FESTIVE10 – Festive Season 10%</span>
+              <span class="offer-status">Paused</span>
+            </div>
+          </div>
+          <div class="offer-mgmt-card">
+            <h4>Add New Offer</h4>
+            <div class="form-group">
+              <input type="text" placeholder="Offer Code" id="newOfferCode">
+              <label>Offer Code</label>
+            </div>
+            <div class="form-group">
+              <input type="number" placeholder="Discount %" id="newOfferDiscount">
+              <label>Discount %</label>
+            </div>
+            <div class="form-group">
+              <input type="date" id="newOfferExpiry">
+              <label>Expiry Date</label>
+            </div>
+            <button class="btn-primary" onclick="addOffer()">Add Offer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics -->
+      <div class="crm-tab" id="crm-analytics">
+        <h3>Analytics</h3>
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <h4>Popular Services</h4>
+            <div class="bar-chart" id="servicesChart">
+              <div class="bar-item"><span>Keratin</span><div class="bar" style="width:85%"><span>85%</span></div></div>
+              <div class="bar-item"><span>Hair Color</span><div class="bar" style="width:70%"><span>70%</span></div></div>
+              <div class="bar-item"><span>Bridal MU</span><div class="bar" style="width:60%"><span>60%</span></div></div>
+              <div class="bar-item"><span>Facials</span><div class="bar" style="width:50%"><span>50%</span></div></div>
+              <div class="bar-item"><span>Nail Art</span><div class="bar" style="width:40%"><span>40%</span></div></div>
+            </div>
+          </div>
+          <div class="analytics-card">
+            <h4>Customer Notes</h4>
+            <div class="notes-section">
+              <textarea placeholder="Add notes about a customer or campaign..." rows="6" class="crm-notes"></textarea>
+              <button class="btn-primary mt-10" onclick="saveNote()">Save Note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===== BOOKING CONFIRMATION POPUP ===== -->
+<div class="popup-overlay" id="bookingConfirmPopup">
+  <div class="popup-box">
+    <div class="popup-icon">✅</div>
+    <h3>Appointment Confirmed!</h3>
+    <div class="popup-details" id="popupDetails"></div>
+    <p class="popup-note">We'll reach out to confirm your appointment. You can also reach us on WhatsApp.</p>
+    <div class="popup-actions">
+      <a href="https://wa.me/918977081234" class="btn-whatsapp" target="_blank">Confirm on WhatsApp</a>
+      <button class="btn-outline" onclick="closePopup('bookingConfirmPopup')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
